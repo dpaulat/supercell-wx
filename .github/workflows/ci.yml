@@ -269,7 +269,7 @@ jobs:
             appimage_arch: aarch64
             artifact_suffix: linux-gcc-13-arm64
             compiler_packages: g++-13
-          - name: macos_clang-20_x64
+          - name: macos_clang-18_x64
             os: macos-15-intel
             build_type: Release
             env_cc: clang
@@ -281,8 +281,8 @@ jobs:
             qt_modules: qtimageformats qtmultimedia qtpositioning qtserialport
             qt_tools: ''
             conan_package_manager: ''
-            conan_build_profile: scwx-macos_clang-20
-            conan_host_profile: scwx-macos_clang-20
+            conan_build_profile: scwx-macos_clang-18
+            conan_host_profile: scwx-macos_clang-18
             appimage_arch: ''
             artifact_suffix: macos-x64
           - name: macos_clang-20_arm64
@@ -376,7 +376,7 @@ jobs:
         df -h
 
     - name: Setup macOS Environment
-      if: ${{ startsWith(matrix.os, 'macos') }}
+      if: ${{ startsWith(matrix.os, 'macos') && !endsWith(matrix.os, 'intel') }}
       shell: bash
       run: |
         brew install llvm@20
