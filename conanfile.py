@@ -9,7 +9,7 @@ class SupercellWxConan(ConanFile):
                   "cpr/1.15.1",
                   "fontconfig/2.17.1",
                   "geographiclib/2.6",
-                  "geos/3.14.1",
+                  "geos/3.15.0",
                   "glm/1.0.3",
                   "gtest/1.18.0",
                   "libcurl/8.23.0",
