@@ -22,7 +22,7 @@ class SupercellWxConan(ConanFile):
                   "range-v3/cci.20240905",
                   "re2/20251105",
                   "spdlog/1.17.0",
-                  "sqlite3/3.54.0",
+                  "sqlite3/3.55.0",
                   "vulkan-loader/1.4.357.0",
                   "zlib/1.3.2")
     generators = ("CMakeDeps")
