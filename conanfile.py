@@ -26,20 +26,28 @@ class SupercellWxConan(ConanFile):
                   "vulkan-loader/1.4.357.0",
                   "zlib/1.4")
     generators = ("CMakeDeps")
-    default_options = {"boost/*:without_cobalt" : True,
-                       "geos/*:shared"          : True,
-                       "libiconv/*:shared"      : True}
+    default_options = {"boost/*:without_cobalt" : True}
 
     def configure(self):
         if self.settings.os == "Windows":
             self.options["libcurl"].with_ssl = "schannel"
+            # LGPL libraries must be built as shared if source (or intermediate
+            # objects) is not provided. Source is provided, so we don't need to
+            # build it as shared. This is preferred, as unsigned DLLs cause
+            # issues on Windows.
+            # self.options["geos"].shared     = True
+            # self.options["libiconv"].shared = True
         elif self.settings.os == "Linux":
+            self.options["geos"].shared       = True
+            self.options["libiconv"].shared   = True
             self.options["openssl"].shared    = True
             self.options["libcurl"].ca_bundle = "none"
             self.options["libcurl"].ca_path   = "none"
             # onetbb requires option hwloc/*:shared=True
             self.options["hwloc"].shared      = True
         elif self.settings.os == "Macos":
+            self.options["geos"].shared       = True
+            self.options["libiconv"].shared   = True
             self.options["openssl"].shared    = True
             self.options["libcurl"].ca_bundle = "none"
             self.options["libcurl"].ca_path   = "none"
