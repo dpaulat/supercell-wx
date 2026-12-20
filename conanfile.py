@@ -12,7 +12,7 @@ class SupercellWxConan(ConanFile):
                   "geos/3.14.1",
                   "glm/1.0.3",
                   "gtest/1.18.0",
-                  "libcurl/8.23.0",
+                  "libcurl/8.24.0",
                   "libjpeg/9f",
                   "libpng/1.6.58",
                   "libtiff/4.7.2",
