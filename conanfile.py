@@ -24,7 +24,7 @@ class SupercellWxConan(ConanFile):
                   "spdlog/1.17.0",
                   "sqlite3/3.54.0",
                   "vulkan-loader/1.4.357.0",
-                  "zlib/1.3.2")
+                  "zlib/1.4")
     generators = ("CMakeDeps")
     default_options = {"boost/*:without_cobalt" : True,
                        "geos/*:shared"          : True,
