@@ -920,7 +920,8 @@ if (WIN32)
     scwx_windeployqt_qtpaths_options(_qtpaths_opts)
 
     set(SCWX_WINDEPLOYQT_OPTIONS --no-translations
-                                 --no-compiler-runtime # (CRT comes from the NSIS bootstrapper / system redist)
+                                 --no-compiler-runtime # CRT comes from the NSIS bootstrapper / system redist
+                                 --no-opengl-sw        # OpenGL software renderer < 3.3 is not supported
                                  ${_qtpaths_opts})
 
     # Deploy Qt to target directory 
