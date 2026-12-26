@@ -399,8 +399,15 @@ float ProductDescriptionBlock::offset() const
    case 180:
    case 182:
    case 186:
-   case 193:
    case 195:
+      // Halfword 31 is the value of the first data level. The levels below it
+      // (e.g., "Below Threshold" and "Range Folded") are not part of the scale.
+      offset =
+         static_cast<float>(static_cast<std::int16_t>(p->halfword(31))) * 0.1f -
+         static_cast<float>(threshold()) * scale();
+      break;
+
+   case 193:
       offset =
          static_cast<float>(static_cast<std::int16_t>(p->halfword(31))) * 0.1f;
       break;
