@@ -1,4 +1,5 @@
 #include <scwx/wsr88d/level3_file.hpp>
+#include <scwx/wsr88d/rpg/graphic_product_message.hpp>
 
 #include <gtest/gtest.h>
 
@@ -6,6 +7,24 @@ namespace scwx
 {
 namespace wsr88d
 {
+
+struct Level3DataValueParam
+{
+   std::string  filename_;
+   std::uint8_t firstLevel_; // First data level, holds the minimum data value
+   float        firstValue_;
+   std::uint8_t level_;
+   float        value_;
+
+   friend void PrintTo(const Level3DataValueParam& param, std::ostream* os)
+   {
+      *os << param.filename_;
+   }
+};
+
+class Level3DataValueTest : public testing::TestWithParam<Level3DataValueParam>
+{
+};
 
 class Level3ValidFileTest :
     public testing::TestWithParam<std::pair<int16_t, std::string>>
@@ -90,6 +109,56 @@ INSTANTIATE_TEST_SUITE_P(
                                        "Level3_STL_TV0_20211211_0200.nids"},
       std::pair<int16_t, std::string> {186,
                                        "Level3_STL_TZL_20211211_0200.nids"}));
+
+TEST_P(Level3DataValueTest, DataValue)
+{
+   Level3File file;
+
+   const auto& param = GetParam();
+
+   ASSERT_TRUE(file.LoadFile(std::string(SCWX_TEST_DATA_DIR) +
+                             "/nexrad/level3/" + param.filename_));
+
+   auto message =
+      std::dynamic_pointer_cast<rpg::GraphicProductMessage>(file.message());
+   ASSERT_NE(message, nullptr);
+
+   auto descriptionBlock = message->description_block();
+   ASSERT_NE(descriptionBlock, nullptr);
+
+   EXPECT_FALSE(
+      descriptionBlock->data_value(param.firstLevel_ - 1).has_value());
+
+   auto firstValue = descriptionBlock->data_value(param.firstLevel_);
+   ASSERT_TRUE(firstValue.has_value());
+   EXPECT_NEAR(*firstValue, param.firstValue_, 0.001f);
+
+   auto value = descriptionBlock->data_value(param.level_);
+   ASSERT_TRUE(value.has_value());
+   EXPECT_NEAR(*value, param.value_, 0.001f);
+}
+
+// Reflectivity and velocity use the same levels as Level 2 data, where 66 is
+// 0 dBZ and 129 is 0 m/s
+INSTANTIATE_TEST_SUITE_P(
+   Level3File,
+   Level3DataValueTest,
+   testing::Values(
+      Level3DataValueParam {
+         "KLSX_SDUS53_DHRLSX_202112110215", 2, -32.0f, 66, 0.0f},
+      Level3DataValueParam {
+         "KLSX_SDUS23_N2QLSX_202112110250", 2, -32.0f, 66, 0.0f},
+      Level3DataValueParam {
+         "KLSX_SDUS23_N1ULSX_202112110200", 2, -63.5f, 129, 0.0f},
+      Level3DataValueParam {"LSX_N0B_2022_03_30_15_40_41", 2, -32.0f, 66, 0.0f},
+      Level3DataValueParam {
+         "LSX_N0G_2022_03_30_15_40_41", 2, -63.5f, 129, 0.0f},
+      Level3DataValueParam {
+         "Level3_STL_TZ0_20211211_0200.nids", 2, -32.0f, 66, 0.0f},
+      Level3DataValueParam {
+         "Level3_STL_TV0_20211211_0200.nids", 2, -63.5f, 129, 0.0f},
+      Level3DataValueParam {
+         "Level3_STL_TZL_20211211_0200.nids", 2, -32.0f, 66, 0.0f}));
 
 } // namespace wsr88d
 } // namespace scwx
